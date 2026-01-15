@@ -1,6 +1,6 @@
-# Custom Dojutsu Patterns Guide
+# Custom Dojutsu Lineages Guide
 
-This guide explains how to create custom Mangekyo Sharingan, Eternal Mangekyo Sharingan, and Tenseigan patterns for **Shinobi Additions**.
+This guide explains how to create custom Sharingan lineages (Mangekyo → EMS → Rinnegan) and Byakugan lineages (Byakugan → Tenseigan → TCM) for **Dynamic Dojutsu**.
 
 ---
 
@@ -8,19 +8,21 @@ This guide explains how to create custom Mangekyo Sharingan, Eternal Mangekyo Sh
 
 1. [Getting Started](#getting-started)
 2. [Finding Your UUID](#finding-your-uuid)
-3. [Custom Mangekyo Sharingan (MS)](#custom-mangekyo-sharingan-ms)
-4. [Custom Eternal Mangekyo Sharingan (EMS)](#custom-eternal-mangekyo-sharingan-ems)
-5. [Custom Tenseigan](#custom-tenseigan)
+3. [Custom Sharingan Lineages](#custom-sharingan-lineages)
+4. [Custom Byakugan Lineages](#custom-byakugan-lineages)
+5. [Custom Ketsuryugan Lineages](#custom-ketsuryugan-lineages)
 6. [Available Abilities](#available-abilities)
 7. [Creating Textures](#creating-textures)
-8. [Complete Example Config](#complete-example-config)
-9. [Troubleshooting](#troubleshooting)
+8. [Example Resource Packs](#example-resource-packs)
+9. [Complete Example Config](#complete-example-config)
+10. [Admin Commands](#admin-commands)
+11. [Troubleshooting](#troubleshooting)
 
 ---
 
 ## Getting Started
 
-All custom patterns are defined in a single JSON file located at:
+All custom dojutsu are defined in a single JSON file located at:
 
 ```
 .minecraft/config/shinobiaddon/custom_dojutsu.json
@@ -28,22 +30,37 @@ All custom patterns are defined in a single JSON file located at:
 
 If this file doesn't exist, it will be created automatically when the game starts.
 
-### Basic Structure
+### New Unified Structure
+
+The config now uses a **unified lineage system** where each entry defines the complete progression path:
 
 ```json
 {
-   "ms_patterns": { },
-   "ems_patterns": { },
-   "tenseigan_patterns": { },
-   "custom_ability_names": { }
+  "custom_sharingan": {
+    "my_lineage": {
+      "display_name": "My Eyes",
+      "ms_texture": "...",
+      "ms_abilities": ["..."],
+      "ems_texture": "...",
+      "ems_abilities": ["..."],
+      "rinnegan_texture": "...",
+      "can_evolve_to_rinnegan": true,
+      "susanoo_color": "red"
+    }
+  },
+  "custom_byakugan": { },
+  "custom_ketsuryugan": { },
+  "custom_ability_names": { }
 }
 ```
+
+**Key Benefit:** One entry = complete eye progression (MS → EMS → Rinnegan all together!)
 
 ---
 
 ## Finding Your UUID
 
-Every custom pattern requires a player UUID. Here's how to find yours:
+Every custom lineage requires a player UUID. Here's how to find yours:
 
 ### Method 1: In-Game (F3 Debug)
 1. Press `F3` in-game
@@ -60,179 +77,132 @@ Check your server logs for player UUIDs when players join.
 
 ---
 
-## Custom Mangekyo Sharingan (MS)
+## Custom Sharingan Lineages
 
-Custom MS patterns are awakened through trauma events and can evolve to EMS.
+A Sharingan lineage defines the complete progression: **Mangekyo → Eternal Mangekyo → Rinnegan**
 
-### Basic MS Pattern
+### Basic Sharingan Lineage
 
 ```json
 {
-   "ms_patterns": {
-      "my_mangekyo": {
-         "display_name": "My Custom Mangekyo",
-         "texture": "shinobiaddon:textures/dynamic/ms/mangekyo_custom.png",
-         "abilities": ["amaterasu", "tsukuyomi"],
-         "player_uuids": ["your-uuid-here"],
-         "can_evolve_to_ems": true,
-         "can_evolve_to_rinnegan": false
-      }
-   }
+  "custom_sharingan": {
+    "my_sharingan": {
+      "display_name": "My Custom Sharingan",
+      "player_name": "YourUsername",
+      "player_uuid": "your-uuid-here",
+      "allow_others": false,
+      "description": "My personal Sharingan lineage",
+      
+      "ms_texture": "shinobiaddon:textures/dynamic/ms/mangekyo_example.png",
+      "ms_abilities": ["amaterasu", "tsukuyomi"],
+      
+      "ems_texture": "shinobiaddon:textures/dynamic/ems/ems_example.png",
+      "ems_abilities": ["amaterasu", "tsukuyomi", "susanoo", "hinokagutsuchi"],
+      
+      "rinnegan_texture": null,
+      "can_evolve_to_rinnegan": true,
+      
+      "susanoo_color": "red"
+    }
+  }
 }
 ```
 
-### MS Pattern Fields
+### Sharingan Lineage Fields
 
 | Field | Required | Description |
 |-------|----------|-------------|
 | `display_name` | Yes | Name shown in tooltips and GUI |
-| `texture` | Yes | Path to your MS texture |
-| `abilities` | Yes | List of abilities (R, G, V keys) |
-| `player_uuids` | Yes | List of player UUIDs who can awaken this |
-| `can_evolve_to_ems` | No | Whether this can become EMS (default: `true`) |
-| `can_evolve_to_rinnegan` | No | Whether this can become Rinnegan (default: `false`) |
-| `ems_texture` | No | Custom EMS texture when evolved |
-| `susanoo_color` | No | Custom Susanoo color (e.g., `"purple"`) |
-
-### MS Example: Player-Exclusive Pattern
-
-This pattern can ONLY be awakened by the specified player:
-
-```json
-{
-   "ms_patterns": {
-      "hikari_mangekyo": {
-         "display_name": "Hikari's Mangekyo",
-         "texture": "shinobiaddon:textures/dynamic/ms/mangekyo_hikari.png",
-         "abilities": ["amaterasu", "kamui", "izanagi"],
-         "player_uuids": ["a1b2c3d4-e5f6-7890-abcd-ef1234567890"],
-         "can_evolve_to_ems": true,
-         "ems_texture": "shinobiaddon:textures/dynamic/ems/ems_hikari.png"
-      }
-   }
-}
-```
-
-### MS Example: Multi-Player Pattern
-
-Multiple players can awaken this pattern:
-
-```json
-{
-   "ms_patterns": {
-      "clan_mangekyo": {
-         "display_name": "Uchiha Clan Mangekyo",
-         "texture": "shinobiaddon:textures/dynamic/ms/mangekyo_clan.png",
-         "abilities": ["hinokagutsuchi", "coercion"],
-         "player_uuids": [
-            "uuid-player-1",
-            "uuid-player-2",
-            "uuid-player-3"
-         ],
-         "can_evolve_to_ems": true
-      }
-   }
-}
-```
-
----
-
-## Custom Eternal Mangekyo Sharingan (EMS)
-
-EMS patterns provide unique abilities and textures for players who have evolved past regular MS.
-
-### Basic EMS Pattern
-
-EMS patterns require BOTH new-style AND legacy fields for full compatibility:
-
-```json
-{
-  "ems_patterns": {
-    "my_ems": {
-      "display_name": "My Eternal Mangekyo",
-      "texture": "shinobiaddon:textures/dynamic/ems/ems_custom.png",
-      "abilities": ["amenotejikara", "limbo", "amaterasu", "susanoo"],
-      "player_uuids": ["your-uuid-here"],
-      "can_evolve_to_rinnegan": true,
-      "susanoo_color": "purple",
-      "player_name": "YourUsername",
-      "player_uuid": "your-uuid-here",
-      "texture_path": "shinobiaddon:textures/dynamic/ems/ems_custom.png",
-      "rinnegan_texture": null,
-      "pattern_name": "My Eternal Mangekyo",
-      "description": "My custom EMS",
-      "allow_others": false
-    }
-  }
-}
-```
-
-### EMS Pattern Fields
-
-**New-style fields:**
-| Field | Required | Description |
-|-------|----------|-------------|
-| `display_name` | Yes | Name shown in tooltips |
-| `texture` | Yes | Path to your EMS texture |
-| `abilities` | Yes | List of abilities (R, G, V, C keys) |
-| `player_uuids` | Yes | List of player UUIDs who can use this |
-| `can_evolve_to_rinnegan` | No | Whether this can become Rinnegan (default: `true`) |
-| `susanoo_color` | No | Custom Susanoo color |
-
-**Legacy fields (also required for handler compatibility):**
-| Field | Required | Description |
-|-------|----------|-------------|
-| `player_name` | Yes | Player's username |
-| `player_uuid` | Yes | Single player UUID (same as first in `player_uuids`) |
-| `texture_path` | Yes | Same as `texture` |
-| `rinnegan_texture` | No | Custom Rinnegan texture when evolved |
-| `pattern_name` | Yes | Same as `display_name` |
+| `player_name` | No | Username for reference |
+| `player_uuid` | Yes* | Primary player UUID |
+| `player_uuids` | Yes* | List of allowed player UUIDs |
+| `allow_others` | No | If `true`, anyone can use this lineage (default: `false`) |
 | `description` | No | Description text |
-| `allow_others` | No | Allow non-listed players to use if assigned (default: `false`) |
+| `ms_texture` | No | Custom Mangekyo texture path |
+| `ms_abilities` | No | Abilities available at MS stage |
+| `ems_texture` | No | Custom Eternal Mangekyo texture path |
+| `ems_abilities` | No | Abilities available at EMS stage |
+| `rinnegan_texture` | No | Custom Rinnegan texture (if evolving) |
+| `can_evolve_to_rinnegan` | No | Whether EMS can evolve to Rinnegan (default: `true`) |
+| `susanoo_color` | No | Susanoo color: `red`, `blue`, `purple`, `gold`, `green`, etc. |
 
-### EMS Example: Full Featured
+*Use either `player_uuid` OR `player_uuids` (or both)
+
+### Example: Player-Exclusive Lineage
 
 ```json
 {
-  "ems_patterns": {
-    "legendary_ems": {
-      "display_name": "Legendary Eternal Eyes",
-      "texture": "shinobiaddon:textures/dynamic/ems/ems_legendary.png",
-      "abilities": ["amenotejikara", "limbo", "kotoamatsukami", "kamui"],
-      "player_uuids": ["owner-uuid-here"],
+  "custom_sharingan": {
+    "hikari_eyes": {
+      "display_name": "Hikari's Eternal Eyes",
+      "player_name": "Hikari",
+      "player_uuid": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+      "allow_others": false,
+      
+      "ms_texture": "mycustompack:textures/dojutsu/mangekyo_hikari.png",
+      "ms_abilities": ["amaterasu", "kamui"],
+      
+      "ems_texture": "mycustompack:textures/dojutsu/ems_hikari.png",
+      "ems_abilities": ["amaterasu", "kamui", "limbo", "kotoamatsukami"],
+      
+      "rinnegan_texture": "mycustompack:textures/dojutsu/rinnegan_hikari.png",
       "can_evolve_to_rinnegan": true,
-      "susanoo_color": "gold",
-      "player_name": "LegendaryPlayer",
-      "player_uuid": "owner-uuid-here",
-      "texture_path": "shinobiaddon:textures/dynamic/ems/ems_legendary.png",
-      "rinnegan_texture": "shinobiaddon:textures/dynamic/rinnegan/rinnegan_legendary.png",
-      "pattern_name": "Legendary Eternal Eyes",
-      "description": "The most powerful eyes",
-      "allow_others": false
+      
+      "susanoo_color": "gold"
     }
   }
 }
 ```
 
-### EMS Example: Shareable Pattern
-
-This pattern can be assigned to other players by admins:
+### Example: Clan/Multi-Player Lineage
 
 ```json
 {
-  "ems_patterns": {
-    "shared_ems": {
-      "display_name": "Ancient Uchiha Eyes",
-      "texture": "shinobiaddon:textures/dynamic/ems/ems_ancient.png",
-      "abilities": ["tsukuyomi", "amaterasu", "mirror_heaven_earth"],
-      "player_uuids": ["creator-uuid"],
+  "custom_sharingan": {
+    "ancient_uchiha": {
+      "display_name": "Ancient Uchiha Pattern",
+      "player_name": "Clan Founder",
+      "player_uuids": [
+        "member-1-uuid",
+        "member-2-uuid",
+        "member-3-uuid"
+      ],
+      "allow_others": false,
+      "description": "Shared among clan members",
+      
+      "ms_texture": "shinobiaddon:textures/dynamic/ms/mangekyo_madara.png",
+      "ms_abilities": ["limbo", "coercion"],
+      
+      "ems_texture": "shinobiaddon:textures/dynamic/ems/ems_madara.png",
+      "ems_abilities": ["limbo", "coercion", "susanoo"],
+      
       "can_evolve_to_rinnegan": true,
-      "player_name": "CreatorName",
-      "player_uuid": "creator-uuid",
-      "texture_path": "shinobiaddon:textures/dynamic/ems/ems_ancient.png",
-      "pattern_name": "Ancient Uchiha Eyes",
-      "description": "An ancient shareable pattern",
-      "allow_others": true
+      "susanoo_color": "blue"
+    }
+  }
+}
+```
+
+### Example: Public/Server Pattern
+
+```json
+{
+  "custom_sharingan": {
+    "server_pattern": {
+      "display_name": "Server Sharingan",
+      "player_name": "Server",
+      "player_uuid": "admin-uuid",
+      "allow_others": true,
+      "description": "Anyone can be assigned this pattern!",
+      
+      "ms_texture": "shinobiaddon:textures/dynamic/ms/mangekyo_shisui.png",
+      "ms_abilities": ["kotoamatsukami"],
+      
+      "ems_texture": "shinobiaddon:textures/dynamic/ems/ems_shisui.png",
+      "ems_abilities": ["kotoamatsukami", "shackling_stakes"],
+      
+      "can_evolve_to_rinnegan": false,
+      "susanoo_color": "green"
     }
   }
 }
@@ -240,69 +210,61 @@ This pattern can be assigned to other players by admins:
 
 ---
 
-## Custom Tenseigan
+## Custom Byakugan Lineages
 
-Tenseigan patterns work similarly to EMS patterns but for Byakugan evolution.
+A Byakugan lineage defines: **Byakugan → Tenseigan → Tenseigan Chakra Mode**
 
-### Basic Tenseigan Pattern
-
-Tenseigan patterns require BOTH new-style AND legacy fields for full compatibility:
+### Basic Byakugan Lineage
 
 ```json
 {
-  "tenseigan_patterns": {
+  "custom_byakugan": {
     "my_tenseigan": {
       "display_name": "My Celestial Eyes",
-      "texture": "shinobiaddon:textures/dynamic/tenseigan/custom/tenseigan_custom.png",
-      "tcm_texture": "shinobiaddon:textures/dynamic/tenseigan/custom/tenseigan_custom_tcm.png",
-      "player_uuids": ["your-uuid-here"],
       "player_name": "YourUsername",
       "player_uuid": "your-uuid-here",
-      "texture_path": "shinobiaddon:textures/dynamic/tenseigan/custom/tenseigan_custom.png",
-      "pattern_name": "My Celestial Eyes",
-      "description": "My custom Tenseigan",
-      "allow_others": false
+      "allow_others": false,
+      "description": "My custom Tenseigan lineage",
+      
+      "tenseigan_texture": "shinobiaddon:textures/dynamic/tenseigan/custom/tenseigan_example.png",
+      "tcm_texture": "shinobiaddon:textures/dynamic/tenseigan/custom/tenseigan_example_tcm.png"
     }
   }
 }
 ```
 
-### Tenseigan Pattern Fields
+### Byakugan Lineage Fields
 
-**New-style fields:**
 | Field | Required | Description |
 |-------|----------|-------------|
 | `display_name` | Yes | Name shown in tooltips |
-| `texture` | Yes | Path to your Tenseigan texture |
-| `tcm_texture` | No | Texture for Tenseigan Chakra Mode |
-| `player_uuids` | Yes | List of player UUIDs |
-
-**Legacy fields (also required for handler compatibility):**
-| Field | Required | Description |
-|-------|----------|-------------|
-| `player_name` | Yes | Player's username |
-| `player_uuid` | Yes | Single player UUID (same as first in `player_uuids`) |
-| `texture_path` | Yes | Same as `texture` |
-| `pattern_name` | Yes | Same as `display_name` |
+| `player_name` | No | Username for reference |
+| `player_uuid` | Yes* | Primary player UUID |
+| `player_uuids` | Yes* | List of allowed player UUIDs |
+| `allow_others` | No | If `true`, anyone can use (default: `false`) |
 | `description` | No | Description text |
-| `allow_others` | No | Allow sharing (default: `false`) |
+| `tenseigan_texture` | No | Custom Tenseigan eye texture |
+| `tcm_texture` | No | Custom Tenseigan Chakra Mode texture |
 
-### Tenseigan Example: With TCM
+---
+
+## Custom Ketsuryugan Lineages
+
+Ketsuryugan lineages define custom blood dragon eye patterns.
+
+### Basic Ketsuryugan Lineage
 
 ```json
 {
-  "tenseigan_patterns": {
-    "celestial_eyes": {
-      "display_name": "Celestial Divine Eyes",
-      "texture": "shinobiaddon:textures/dynamic/tenseigan/custom/tenseigan_celestial.png",
-      "tcm_texture": "shinobiaddon:textures/dynamic/tenseigan/custom/tenseigan_celestial_tcm.png",
-      "player_uuids": ["uuid-here"],
-      "player_name": "CelestialPlayer",
-      "player_uuid": "uuid-here",
-      "texture_path": "shinobiaddon:textures/dynamic/tenseigan/custom/tenseigan_celestial.png",
-      "pattern_name": "Celestial Divine Eyes",
-      "description": "Divine celestial eyes",
-      "allow_others": true
+  "custom_ketsuryugan": {
+    "my_ketsuryugan": {
+      "display_name": "My Blood Eyes",
+      "player_name": "YourUsername",
+      "player_uuid": "your-uuid-here",
+      "allow_others": false,
+      
+      "ketsuryugan_texture": null,
+      "abilities": ["exploding_human", "blood_dragon"]
     }
   }
 }
@@ -312,181 +274,124 @@ Tenseigan patterns require BOTH new-style AND legacy fields for full compatibili
 
 ## Available Abilities
 
-Use these ability IDs in your `abilities` arrays:
+### Mangekyo/EMS Abilities
 
-### Combat Abilities
-| ID | Name | Description |
-|----|------|-------------|
-| `amaterasu` | Amaterasu | Black flames that burn anything |
-| `hinokagutsuchi` | Hinokagutsuchi | Shape and control Amaterasu flames |
-| `tsukuyomi` | Tsukuyomi | Powerful time-distorting genjutsu |
-| `kamui` | Kamui | Intangibility and teleportation |
-| `kamui_snipe` | Kamui Snipe | Long-range Kamui attack |
-| `limbo` | Limbo | Create invisible shadow clones |
-| `amenotejikara` | Amenotejikara | Instant position swap |
-| `kotoamatsukami` | Kotoamatsukami | Ultimate mind control |
-| `bishamonten` | Bishamonten | Fugaku's unique ability |
-| `raijin` | Raijin Kosen | Lightning beam attack |
-| `jikan_modoshi` | Jikan Modoshi | Time reversal technique |
-| `yachihoko` | Yachihoko | Spear projection ability |
+| Ability ID | Description | Key     |
+|------------|-------------|---------|
+| `amaterasu` | Black flames that burn anything | R       |
+| `tsukuyomi` | Powerful genjutsu | G       |
+| `kamui` | Space-time manipulation | R/G     |
+| `limbo` | Shadow clones in limbo dimension | R       |
+| `kotoamatsukami` | Ultimate genjutsu mind control | R       |
+| `amenotejikara` | Instant teleportation swap | R       |
+| `hinokagutsuchi` | Flame control/shaping | G       |
+| `bishamonten` | Fugaku's unique ability | R       |
+| `raijin` | Lightning-based ability | R       |
+| `jikan_modoshi` | Time reversal | R       |
+| `yachihoko` | Weapon manifestation | G       |
+| `kuroyume` | Dark dream genjutsu | R       |
+| `mirage_crow` | Crow clone illusions | G       |
+| `coercion` | Fear-inducing genjutsu | G       |
+| `mirror_heaven_earth` | Genjutsu reflection | G       |
+| `shackling_stakes` | Binding technique | V       |
+| `izanagi` | Reality rewriting (costs eye) | Special |
+| `izanami` | Infinite loop genjutsu (costs eye) | Special |
+| `susanoo` | Giant chakra avatar | F       |
 
-### Genjutsu Abilities
-| ID | Name | Description |
-|----|------|-------------|
-| `mirage_crow` | Mirage Crows | Crow-based genjutsu |
-| `coercion` | Coercion | Force compliance genjutsu |
-| `mirror_heaven_earth` | Mirror Heaven Earth | Reverse genjutsu |
-| `shackling_stakes` | Shackling Stakes | Immobilization genjutsu |
-| `kuroyume` | Kuroyume | Dark dream genjutsu |
+### Susanoo Colors
 
-### Forbidden Techniques
-| ID | Name | Description |
-|----|------|-------------|
-| `izanagi` | Izanagi | Rewrite reality (costs an eye) |
-| `izanami` | Izanami | Trap in infinite loop |
-
-### Universal (Auto-included)
-| ID | Name | Description |
-|----|------|-------------|
-| `susanoo` | Susanoo | Giant chakra avatar |
-| `yasaka_magatama` | Yasaka Magatama | Susanoo projectile attack |
-
-### Ability Slot Layout
-
-```
-R Key = abilities[0] (Primary)
-G Key = abilities[1] (Secondary)
-V Key = abilities[2] (Tertiary/Forbidden)
-C Key = abilities[3] (Special - EMS only)
-F Key = Susanoo (always available for MS/EMS)
-```
+Available colors for `susanoo_color`:
+- `red`, `blue`, `green`, `purple`, `orange`
+- `yellow`, `gold`, `black`, `white`, `pink`
 
 ---
 
 ## Creating Textures
 
-### Where Do Textures Go?
+### Texture Requirements
 
-Custom textures go in a **resource pack**, not inside the mod. The texture path in your config tells Minecraft where to find the file.
+| Property | Requirement |
+|----------|-------------|
+| Format | PNG with transparency |
+| Size | 64x32 pixels (standard skin format) |
+| Location | Inside a resource pack |
 
-### Understanding Texture Paths
+### Two Options for Resource Packs
 
+**Option 1: Use Mod's Namespace** (Recommended)
 ```
-shinobiaddon:textures/dynamic/ms/mangekyo_custom.png
-└────┬─────┘ └──────────────────┬─────────────────┘
-  namespace              path inside assets
-```
-
-This translates to a file at:
-```
-assets/shinobiaddon/textures/dynamic/ms/mangekyo_custom.png
-```
-
-### Option 1: Use the `shinobiaddon` Namespace (Recommended)
-
-Create a resource pack that adds files to the mod's namespace:
-
-```
-.minecraft/resourcepacks/MyCustomDojutsu/
+MyPack/
 ├── pack.mcmeta
 └── assets/
     └── shinobiaddon/
         └── textures/
             └── dynamic/
                 ├── ms/
-                │   └── mangekyo_custom.png      ← Your MS texture
+                │   └── mangekyo_example.png
                 ├── ems/
-                │   └── ems_custom.png           ← Your EMS texture
+                │   └── ems_example.png
                 └── tenseigan/
                     └── custom/
-                        ├── tenseigan_custom.png     ← Your Tenseigan texture
-                        └── tenseigan_custom_tcm.png ← Your TCM texture
+                        ├── tenseigan_example.png
+                        └── tenseigan_example_tcm.png
 ```
 
-**Config path:** `"texture": "shinobiaddon:textures/dynamic/ms/mangekyo_custom.png"`
+Config texture path: `"shinobiaddon:textures/dynamic/ems/ems_example.png"`
 
-### Option 2: Use Your Own Namespace
-
-You can use any namespace you want:
-
+**Option 2: Use Custom Namespace**
 ```
-.minecraft/resourcepacks/MyCustomDojutsu/
+MyPack/
 ├── pack.mcmeta
 └── assets/
-    └── mycustompack/              ← Your own namespace
+    └── mycustompack/
         └── textures/
             └── dojutsu/
-                ├── my_mangekyo.png
-                ├── my_ems.png
-                └── my_tenseigan.png
+                ├── mangekyo_example.png
+                ├── ems_example.png
+                └── tenseigan_example.png
 ```
 
-**Config path:** `"texture": "mycustompack:textures/dojutsu/my_mangekyo.png"`
+Config texture path: `"mycustompack:textures/dojutsu/ems_example.png"`
 
-### Creating pack.mcmeta
-
-Every resource pack needs this file in the root folder:
+### pack.mcmeta
 
 ```json
 {
   "pack": {
     "pack_format": 3,
-    "description": "Custom Dojutsu Textures for [YourName]"
+    "description": "My Custom Dojutsu Textures"
   }
 }
 ```
 
-### Texture Requirements
+---
 
-| Property | Requirement |
-|----------|-------------|
-| Format | PNG with transparency support |
-| Size | 64x32 pixels (standard Minecraft skin format) |
-| Location | Inside `assets/[namespace]/textures/...` |
+## Example Resource Packs
 
-### Step-by-Step: Creating Your First Custom Texture
+Download example resource packs from the GitHub:
 
-1. **Create the resource pack folder:**
-   ```
-   .minecraft/resourcepacks/MyDojutsu/
-   ```
+### Option 1: Mod Namespace Structure
+**[examplepack_option_1.rar](https://github.com/...)**
 
-2. **Create pack.mcmeta:**
-   ```json
-   {
-     "pack": {
-       "pack_format": 3,
-       "description": "My Custom Dojutsu"
-     }
-   }
-   ```
+Uses `shinobiaddon:textures/dynamic/...` paths:
+- `shinobiaddon/textures/dynamic/ms/mangekyo_example.png`
+- `shinobiaddon/textures/dynamic/ems/ems_example.png`
+- `shinobiaddon/textures/dynamic/tenseigan/custom/tenseigan_example.png`
+- `shinobiaddon/textures/dynamic/tenseigan/custom/tenseigan_example_tcm.png`
 
-3. **Create the folder structure:**
-   ```
-   MyDojutsu/assets/shinobiaddon/textures/dynamic/ems/
-   ```
+### Option 2: Custom Namespace Structure
+**[examplepack_option_2.rar](https://github.com/...)**
 
-4. **Add your texture:**
-   - Copy an existing texture from the mod as a template
-   - Edit it in an image editor (GIMP, Paint.NET, Photoshop)
-   - Save as `ems_myname.png` in the folder above
+Uses `mycustompack:textures/dojutsu/...` paths:
+- `mycustompack/textures/dojutsu/mangekyo_example.png`
+- `mycustompack/textures/dojutsu/ems_example.png`
+- `mycustompack/textures/dojutsu/tenseigan_example.png`
 
-5. **Update your config:**
-   ```json,
-   texture_path: "shinobiaddon:textures/dynamic/ems/ems_myname.png",
-   texture_path: "shinobiaddon:textures/dynamic/ems/ems_myname.png"
-   ```
+### Using Built-in Textures
 
-6. **Enable the resource pack:**
-   - Open Minecraft
-   - Go to Options → Resource Packs
-   - Move your pack to "Selected"
+You can also use the mod's built-in textures without a resource pack:
 
-### Using Existing Mod Textures
-
-If you don't want to create custom textures, you can use the mod's built-in textures:
-
-**Available MS textures:**
+**MS Textures:**
 - `shinobiaddon:textures/dynamic/ms/mangekyo_itachi.png`
 - `shinobiaddon:textures/dynamic/ms/mangekyo_sasuke.png`
 - `shinobiaddon:textures/dynamic/ms/mangekyo_madara.png`
@@ -496,14 +401,13 @@ If you don't want to create custom textures, you can use the mod's built-in text
 - `shinobiaddon:textures/dynamic/ms/mangekyo_indra.png`
 - `shinobiaddon:textures/dynamic/ms/mangekyo_fugaku.png`
 
-**Available EMS textures:**
+**EMS Textures:**
 - `shinobiaddon:textures/dynamic/ems/ems_itachi.png`
 - `shinobiaddon:textures/dynamic/ems/ems_sasuke.png`
 - `shinobiaddon:textures/dynamic/ems/ems_madara.png`
 - `shinobiaddon:textures/dynamic/ems/ems_indra.png`
-- (and more matching the MS patterns)
 
-**Available Tenseigan textures:**
+**Tenseigan Textures:**
 - `shinobiaddon:textures/dynamic/tenseigan/tenseigan_activated.png`
 - `shinobiaddon:textures/dynamic/tenseigan/tcm_activated.png`
 
@@ -511,171 +415,188 @@ If you don't want to create custom textures, you can use the mod's built-in text
 
 ## Complete Example Config
 
-Here's a full example `custom_dojutsu.json` with all pattern types. **Note:** The field order must match the mod's config structure.
+Here's a full `custom_dojutsu.json` example:
 
 ```json
 {
-  "ems_patterns": {
-    "my_custom_ems": {
-      "display_name": "My Eternal Eyes",
-      "texture": "shinobiaddon:textures/dynamic/ems/ems_sasuke.png",
-      "abilities": ["amenotejikara", "limbo", "amaterasu", "kamui"],
-      "player_uuids": ["12345678-1234-1234-1234-123456789abc"],
-      "can_evolve_to_rinnegan": true,
-      "susanoo_color": "purple",
-      "player_name": "MyUsername",
+  "custom_sharingan": {
+    "example_sharingan": {
+      "display_name": "Example Sharingan",
+      "player_name": "YourUsername",
       "player_uuid": "12345678-1234-1234-1234-123456789abc",
-      "texture_path": "shinobiaddon:textures/dynamic/ems/ems_sasuke.png",
-      "rinnegan_texture": "shinobiaddon:textures/dynamic/rinnegan/rinnegan_activated.png",
-      "pattern_name": "My Eternal Eyes",
-      "description": "My custom EMS pattern",
-      "allow_others": false
-    },
-    "shared_ems": {
-      "display_name": "Shareable Ancient Eyes",
-      "texture": "shinobiaddon:textures/dynamic/ems/ems_madara.png",
-      "abilities": ["tsukuyomi", "kotoamatsukami", "hinokagutsuchi"],
-      "player_uuids": ["owner-uuid-here"],
+      "allow_others": false,
+      "description": "An example lineage - edit this!",
+      
+      "ms_texture": "shinobiaddon:textures/dynamic/ms/mangekyo_example.png",
+      "ms_abilities": ["amaterasu", "tsukuyomi"],
+      
+      "ems_texture": "shinobiaddon:textures/dynamic/ems/ems_example.png",
+      "ems_abilities": ["amaterasu", "tsukuyomi", "hinokagutsuchi", "susanoo"],
+      
+      "rinnegan_texture": null,
       "can_evolve_to_rinnegan": true,
-      "player_name": "OwnerName",
-      "player_uuid": "owner-uuid-here",
-      "texture_path": "shinobiaddon:textures/dynamic/ems/ems_madara.png",
-      "pattern_name": "Shareable Ancient Eyes",
-      "description": "Can be assigned to other players",
-      "allow_others": true
-    }
-  },
-  "ms_patterns": {
-    "my_mangekyo": {
-      "display_name": "My Mangekyo",
-      "texture": "shinobiaddon:textures/dynamic/ms/mangekyo_itachi.png",
-      "ems_texture": "shinobiaddon:textures/dynamic/ems/ems_itachi.png",
-      "abilities": ["amaterasu", "tsukuyomi"],
-      "player_uuids": ["12345678-1234-1234-1234-123456789abc"],
-      "can_evolve_to_ems": true,
-      "can_evolve_to_rinnegan": false,
+      
       "susanoo_color": "red"
     },
-    "clan_mangekyo": {
-      "display_name": "Clan Pattern",
-      "texture": "shinobiaddon:textures/dynamic/ms/mangekyo_sasuke.png",
-      "abilities": ["kamui", "coercion", "shackling_stakes"],
+    
+    "clan_pattern": {
+      "display_name": "Uchiha Clan Eyes",
       "player_uuids": [
         "member-1-uuid",
-        "member-2-uuid",
-        "member-3-uuid"
+        "member-2-uuid"
       ],
-      "can_evolve_to_ems": true
+      "allow_others": false,
+      
+      "ms_texture": "shinobiaddon:textures/dynamic/ms/mangekyo_madara.png",
+      "ms_abilities": ["limbo", "coercion"],
+      
+      "ems_texture": "shinobiaddon:textures/dynamic/ems/ems_madara.png",
+      "ems_abilities": ["limbo", "coercion", "susanoo"],
+      
+      "can_evolve_to_rinnegan": true,
+      "susanoo_color": "blue"
     }
   },
-  "tenseigan_patterns": {
-    "my_tenseigan": {
-      "display_name": "My Celestial Eyes",
-      "texture": "shinobiaddon:textures/dynamic/tenseigan/tenseigan_activated.png",
-      "tcm_texture": "shinobiaddon:textures/dynamic/tenseigan/tcm_activated.png",
-      "player_uuids": ["12345678-1234-1234-1234-123456789abc"],
-      "player_name": "MyUsername",
+  
+  "custom_byakugan": {
+    "example_byakugan": {
+      "display_name": "Example Tenseigan",
+      "player_name": "YourUsername",
       "player_uuid": "12345678-1234-1234-1234-123456789abc",
-      "texture_path": "shinobiaddon:textures/dynamic/tenseigan/tenseigan_activated.png",
-      "pattern_name": "My Celestial Eyes",
-      "description": "My custom Tenseigan",
-      "allow_others": true
+      "allow_others": false,
+      
+      "tenseigan_texture": "shinobiaddon:textures/dynamic/tenseigan/custom/tenseigan_example.png",
+      "tcm_texture": "shinobiaddon:textures/dynamic/tenseigan/custom/tenseigan_example_tcm.png"
     }
   },
+  
+  "custom_ketsuryugan": {
+    "example_ketsuryugan": {
+      "display_name": "Example Ketsuryugan",
+      "player_name": "YourUsername",
+      "player_uuid": "12345678-1234-1234-1234-123456789abc",
+      "allow_others": false,
+      
+      "ketsuryugan_texture": null,
+      "abilities": ["exploding_human", "blood_dragon"]
+    }
+  },
+  
   "custom_ability_names": {},
-  "_comment": "Custom Dojutsu Patterns - Edit this file to add custom MS/EMS/Tenseigan patterns!",
-  "_texture_note": "Texture paths use resource location format: 'modid:textures/path/file.png'",
-  "_abilities_note": "Available abilities: amaterasu, tsukuyomi, kamui, limbo, kotoamatsukami, amenotejikara, hinokagutsuchi, bishamonten, raijin, jikan_modoshi, yachihoko, kuroyume, mirage_crow, coercion, mirror_heaven_earth, shackling_stakes, izanagi, izanami",
-  "_uuid_note": "Get player UUID from: https://mcuuid.net/ or in-game with F3+I",
-  "_custom_names_note": "custom_ability_names lets you define display names for abilities"
+  
+  "_comment": "Custom Dojutsu Lineages - Define complete eye progressions here!",
+  "_sharingan_help": "Each sharingan entry defines MS -> EMS -> Rinnegan progression",
+  "_byakugan_help": "Each byakugan entry defines Byakugan -> Tenseigan -> TCM progression"
 }
-```
-
-### Important Notes on Format
-
-1. **Field order matters**: `ems_patterns` comes first, then `ms_patterns`, then `tenseigan_patterns`
-2. **EMS and Tenseigan patterns need both field sets**:
-   - New fields: `display_name`, `texture`, `player_uuids`
-   - Legacy fields: `player_name`, `player_uuid`, `texture_path`, `pattern_name`, `description`
-3. **MS patterns only need new fields** (simpler format)
-4. **Comments stay at root level** (after `custom_ability_names`)
-
----
-
-## Troubleshooting
-
-### Pattern Not Loading
-
-1. **Check JSON syntax:** Use [jsonlint.com](https://jsonlint.com/) to validate
-2. **Check console:** Look for `[CustomDojutsu]` messages on startup
-3. **Verify UUID format:** Must include dashes (e.g., `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`)
-
-### Texture Not Showing
-
-1. **Check path:** Ensure the texture path matches your file location
-2. **Check resource pack:** Make sure it's enabled
-3. **Check file format:** Must be PNG with correct dimensions
-
-### Abilities Not Working
-
-1. **Check spelling:** Ability IDs are case-sensitive (use lowercase)
-2. **Check array format:** Abilities must be in a JSON array `["ability1", "ability2"]`
-3. **Check prerequisites:** Some abilities require specific forms (MS/EMS)
-
-### Reload Config Without Restart
-
-Use the command (requires OP):
-```
-/dojutsu reload
-```
-
-### Check Loaded Patterns
-
-```
-/dojutsu custom-ems list
-/dojutsu custom-tenseigan list
 ```
 
 ---
 
 ## Admin Commands
 
-### Assign Custom Pattern
-```
-/dojutsu custom-ems assign <player> <pattern_id>
-/dojutsu custom-tenseigan assign <player> <pattern_id>
+### Custom Dojutsu Commands
+
+```bash
+# List all custom lineages
+/dojutsu custom list
+/dojutsu custom list sharingan
+/dojutsu custom list byakugan
+/dojutsu custom list ketsuryugan
+
+# View lineage details
+/dojutsu custom info <lineage_id>
+
+# Assign lineage to player
+/dojutsu custom assign <player> <lineage_id>
+
+# Remove lineage from player
+/dojutsu custom remove <player>
+
+# Show what lineages a player can use
+/dojutsu custom available <player>
+
+# Reload config
+/dojutsu reload
 ```
 
-### Remove Custom Pattern
-```
-/dojutsu custom-ems remove <player>
-/dojutsu custom-tenseigan remove <player>
+---
+
+## Troubleshooting
+
+### Lineage Not Loading
+
+1. **Check JSON syntax:** Use [jsonlint.com](https://jsonlint.com/) to validate
+2. **Check console:** Look for `[CustomDojutsu]` messages on startup
+3. **Verify UUID format:** Must include dashes (`xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`)
+
+### Texture Not Showing
+
+1. **Check path format:** `namespace:textures/path/file.png`
+2. **Check resource pack:** Make sure it's enabled in-game
+3. **Check folder structure:** Must be inside `assets/namespace/`
+4. **Check file format:** Must be PNG, 64x32 pixels
+
+### Abilities Not Working
+
+1. **Check spelling:** Ability IDs are lowercase
+2. **Check array format:** Must be `["ability1", "ability2"]`
+3. **Check form:** MS abilities need MS form, EMS abilities need EMS form
+
+### Reload Without Restart
+
+```bash
+/dojutsu reload
 ```
 
-### List Available Patterns
+### Check What Loaded
+
+```bash
+/dojutsu custom list
+/dojutsu custom info <id>
 ```
-/dojutsu custom-ems list [player]
-/dojutsu custom-tenseigan list [player]
+
+---
+
+## Migration from Old Config
+
+If you have an old config with `ms_patterns`, `ems_patterns`, and `tenseigan_patterns`, the mod will still read them for backwards compatibility. However, we recommend migrating to the new unified format.
+
+**Old format:**
+```json
+{
+  "ms_patterns": { "my_ms": { ... } },
+  "ems_patterns": { "my_ems": { ... } },
+  "tenseigan_patterns": { "my_tenseigan": { ... } }
+}
+```
+
+**New format:**
+```json
+{
+  "custom_sharingan": { "my_lineage": { /* MS + EMS + Rinnegan all in one */ } },
+  "custom_byakugan": { "my_lineage": { /* Tenseigan + TCM in one */ } }
+}
 ```
 
 ---
 
 ## Tips & Best Practices
 
-1. **Start simple:** Create one pattern first and test it before adding more
+1. **Start simple:** Create one lineage first and test it
 2. **Backup your config:** Keep a copy before making changes
-3. **Use unique IDs:** Pattern IDs should be lowercase with underscores (e.g., `my_pattern`)
-4. **Test textures:** Use existing textures first, then create custom ones
-5. **Balance abilities:** Don't give one pattern all the best abilities
-6. **Document your patterns:** Add comments to remember what each pattern is for
+3. **Use unique IDs:** Lineage IDs should be lowercase with underscores (`my_lineage`)
+4. **Test with built-in textures first:** Then create custom ones
+5. **Balance abilities:** Don't give one lineage all the best abilities
+6. **Use `allow_others: true`** for server-wide patterns that admins can assign
 
 ---
 
 ## Need Help?
 
-- Check the console for error messages
-- Verify your JSON syntax
-- Make sure UUIDs are correct
-- Ensure textures exist at the specified paths
+- Check the console for `[CustomDojutsu]` error messages
+- Verify your JSON syntax at [jsonlint.com](https://jsonlint.com/)
+- Make sure UUIDs are correct (with dashes)
+- Ensure resource pack is enabled if using custom textures
+- Download the example packs from GitHub as templates
 
 Happy creating! 🔴⚫
