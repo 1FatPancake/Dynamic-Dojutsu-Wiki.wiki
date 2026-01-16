@@ -313,7 +313,7 @@ Available colors for `susanoo_color`:
 | Property | Requirement |
 |----------|-------------|
 | Format | PNG with transparency |
-| Size | 64x32 pixels (standard skin format) |
+| Size | 2048x512 pixels (standard eye format) |
 | Location | Inside a resource pack |
 
 ### Two Options for Resource Packs
@@ -534,7 +534,7 @@ Here's a full `custom_dojutsu.json` example:
 1. **Check path format:** `namespace:textures/path/file.png`
 2. **Check resource pack:** Make sure it's enabled in-game
 3. **Check folder structure:** Must be inside `assets/namespace/`
-4. **Check file format:** Must be PNG, 64x32 pixels
+4. **Check file format:** Must be PNG, 2048x512 pixels
 
 ### Abilities Not Working
 
