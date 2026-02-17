@@ -1,6 +1,6 @@
 # Custom Dojutsu Lineages Guide
 
-This guide explains how to create custom Sharingan lineages (Mangekyo → EMS → Rinnegan) and Byakugan lineages (Byakugan → Tenseigan → TCM) for **Dynamic Dojutsu**.
+This guide explains how to create custom Sharingan lineages (Tomoe → Mangekyo → EMS → Rinnegan / Rinne-Tomoe / Rinne Sharingan) and Byakugan lineages (Byakugan → Tenseigan → TCM) for **Dynamic Dojutsu**.
 
 ---
 
@@ -9,14 +9,15 @@ This guide explains how to create custom Sharingan lineages (Mangekyo → EMS �
 1. [Getting Started](#getting-started)
 2. [Finding Your UUID](#finding-your-uuid)
 3. [Custom Sharingan Lineages](#custom-sharingan-lineages)
-4. [Custom Byakugan Lineages](#custom-byakugan-lineages)
-5. [Custom Ketsuryugan Lineages](#custom-ketsuryugan-lineages)
-6. [Available Abilities](#available-abilities)
-7. [Creating Textures](#creating-textures)
-8. [Example Resource Packs](#example-resource-packs)
-9. [Complete Example Config](#complete-example-config)
-10. [Admin Commands](#admin-commands)
-11. [Troubleshooting](#troubleshooting)
+4. [Rinnegan Progression](#rinnegan-progression)
+5. [Custom Byakugan Lineages](#custom-byakugan-lineages)
+6. [Custom Ketsuryugan Lineages](#custom-ketsuryugan-lineages)
+7. [Available Abilities](#available-abilities)
+8. [Creating Textures](#creating-textures)
+9. [Example Resource Packs](#example-resource-packs)
+10. [Complete Example Config](#complete-example-config)
+11. [Admin Commands](#admin-commands)
+12. [Troubleshooting](#troubleshooting)
 
 ---
 
@@ -25,7 +26,7 @@ This guide explains how to create custom Sharingan lineages (Mangekyo → EMS �
 All custom dojutsu are defined in a single JSON file located at:
 
 ```
-.minecraft/config/shinobiaddon/custom_dojutsu.json
+.minecraft/config/shinobiaddon/Custom_Dojutsu.json
 ```
 
 If this file doesn't exist, it will be created automatically when the game starts.
@@ -44,6 +45,8 @@ The config now uses a **unified lineage system** where each entry defines the co
       "ems_texture": "...",
       "ems_abilities": ["..."],
       "rinnegan_texture": "...",
+      "rinne_tomoe_texture": "...",
+      "rinne_sharingan_texture": "...",
       "can_evolve_to_rinnegan": true,
       "susanoo_color": "red"
     }
@@ -54,7 +57,7 @@ The config now uses a **unified lineage system** where each entry defines the co
 }
 ```
 
-**Key Benefit:** One entry = complete eye progression (MS → EMS → Rinnegan all together!)
+**Key Benefit:** One entry = complete eye progression (Tomoe → MS → EMS → Rinnegan all together!)
 
 ---
 
@@ -79,7 +82,7 @@ Check your server logs for player UUIDs when players join.
 
 ## Custom Sharingan Lineages
 
-A Sharingan lineage defines the complete progression: **Mangekyo → Eternal Mangekyo → Rinnegan**
+A Sharingan lineage defines the complete progression: **Tomoe → Mangekyo → Eternal Mangekyo → Rinnegan / Rinne-Tomoe / Rinne Sharingan**
 
 ### Basic Sharingan Lineage
 
@@ -92,16 +95,22 @@ A Sharingan lineage defines the complete progression: **Mangekyo → Eternal Man
       "player_uuid": "your-uuid-here",
       "allow_others": false,
       "description": "My personal Sharingan lineage",
-      
+
+      "tomoe_1_texture": "",
+      "tomoe_2_texture": "",
+      "tomoe_3_texture": "",
+
       "ms_texture": "shinobiaddon:textures/dynamic/ms/mangekyo_example.png",
       "ms_abilities": ["amaterasu", "tsukuyomi"],
-      
+
       "ems_texture": "shinobiaddon:textures/dynamic/ems/ems_example.png",
       "ems_abilities": ["amaterasu", "tsukuyomi", "susanoo", "hinokagutsuchi"],
-      
-      "rinnegan_texture": null,
+
+      "rinnegan_texture": "shinobiaddon:textures/dynamic/rinnegan/rinnegan_activated.png",
+      "rinne_tomoe_texture": "shinobiaddon:textures/dynamic/rinnegan/rinnetomoe_example.png",
+      "rinne_sharingan_texture": "shinobiaddon:textures/dynamic/rinnegan/rinne_sharingan.png",
       "can_evolve_to_rinnegan": true,
-      
+
       "susanoo_color": "red"
     }
   }
@@ -118,15 +127,76 @@ A Sharingan lineage defines the complete progression: **Mangekyo → Eternal Man
 | `player_uuids` | Yes* | List of allowed player UUIDs |
 | `allow_others` | No | If `true`, anyone can use this lineage (default: `false`) |
 | `description` | No | Description text |
-| `ms_texture` | No | Custom Mangekyo texture path |
+| `tomoe_1_texture` | No | Custom 1-Tomoe Sharingan texture (leave `""` for default) |
+| `tomoe_2_texture` | No | Custom 2-Tomoe Sharingan texture (leave `""` for default) |
+| `tomoe_3_texture` | No | Custom 3-Tomoe Sharingan texture (leave `""` for default) |
+| `ms_texture` | No | Custom Mangekyo Sharingan texture path |
 | `ms_abilities` | No | Abilities available at MS stage |
-| `ems_texture` | No | Custom Eternal Mangekyo texture path |
+| `ems_texture` | No | Custom Eternal Mangekyo Sharingan texture path |
 | `ems_abilities` | No | Abilities available at EMS stage |
-| `rinnegan_texture` | No | Custom Rinnegan texture (if evolving) |
+| `rinnegan_texture` | No | Custom **pure Rinnegan** texture (both eyes become Rinnegan) |
+| `rinne_tomoe_texture` | No | Custom **Rinne-Tomoe** texture (one Rinnegan + one EMS eye, pattern-specific) |
+| `rinne_sharingan_texture` | No | Custom **Rinne Sharingan** texture (nine-tomoe forehead eye from Ten Tails / Chakra Fruit) |
 | `can_evolve_to_rinnegan` | No | Whether EMS can evolve to Rinnegan (default: `true`) |
 | `susanoo_color` | No | Susanoo color: `red`, `blue`, `purple`, `gold`, `green`, etc. |
 
 *Use either `player_uuid` OR `player_uuids` (or both)
+
+---
+
+## Rinnegan Progression
+
+There are **three separate Rinnegan-tier forms**, each with its own texture field. These are NOT interchangeable — they represent different eyes and different progression paths.
+
+### The Three Rinnegan Forms
+
+| Form | JSON Field | Description | How to Obtain |
+|------|-----------|-------------|---------------|
+| **Pure Rinnegan** | `rinnegan_texture` | Both eyes become Rinnegan (concentric circle pattern) | EMS evolution via near-death or Hashirama cells |
+| **Rinne-Tomoe** | `rinne_tomoe_texture` | One Rinnegan eye + one EMS eye (pattern-specific, shows your MS design inside the Rinnegan rings) | EMS evolution (pattern must support it) |
+| **Rinne Sharingan** | `rinne_sharingan_texture` | Nine-tomoe forehead third eye (the divine eye) | Ten Tails jinchuriki status or Chakra Fruit consumption |
+
+### Important Notes
+
+- **Pure Rinnegan** and **Rinne-Tomoe** are mutually exclusive evolution paths from EMS. A lineage can only evolve to one or the other based on the MS pattern.
+- **Rinne Sharingan** is a further evolution beyond Rinnegan (not Rinne-Tomoe). It requires Ten Tails or Chakra Fruit.
+- Each form needs its **own texture**. If you don't provide a texture for a form, the default built-in texture will be used.
+- Custom patterns (not built-in) can only evolve to **pure Rinnegan**, not Rinne-Tomoe, unless they are in the supported pattern list.
+
+### Built-in Rinne-Tomoe Patterns
+
+These built-in MS patterns have Rinne-Tomoe textures included:
+
+`itachi`, `sasuke`, `madara`, `obito`, `shisui`, `fugaku`, `indra`, `naka`, `nanashi`, `naori`, `izuna`, `baru`, `rai`
+
+### Example: Lineage with Full Rinnegan Progression
+
+```json
+{
+  "custom_sharingan": {
+    "sage_lineage": {
+      "display_name": "Sage of Six Paths Lineage",
+      "player_uuid": "your-uuid-here",
+      "allow_others": false,
+
+      "ms_texture": "mycustompack:textures/dojutsu/ms_sage.png",
+      "ms_abilities": ["amaterasu", "limbo"],
+
+      "ems_texture": "mycustompack:textures/dojutsu/ems_sage.png",
+      "ems_abilities": ["amaterasu", "limbo", "susanoo"],
+
+      "rinnegan_texture": "mycustompack:textures/dojutsu/rinnegan_sage.png",
+      "rinne_tomoe_texture": "mycustompack:textures/dojutsu/rinnetomoe_sage.png",
+      "rinne_sharingan_texture": "mycustompack:textures/dojutsu/rinnesharingan_sage.png",
+      "can_evolve_to_rinnegan": true,
+
+      "susanoo_color": "purple"
+    }
+  }
+}
+```
+
+---
 
 ### Example: Player-Exclusive Lineage
 
@@ -138,16 +208,18 @@ A Sharingan lineage defines the complete progression: **Mangekyo → Eternal Man
       "player_name": "Hikari",
       "player_uuid": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
       "allow_others": false,
-      
+
       "ms_texture": "mycustompack:textures/dojutsu/mangekyo_hikari.png",
       "ms_abilities": ["amaterasu", "kamui"],
-      
+
       "ems_texture": "mycustompack:textures/dojutsu/ems_hikari.png",
       "ems_abilities": ["amaterasu", "kamui", "limbo", "kotoamatsukami"],
-      
+
       "rinnegan_texture": "mycustompack:textures/dojutsu/rinnegan_hikari.png",
+      "rinne_tomoe_texture": "mycustompack:textures/dojutsu/rinnetomoe_hikari.png",
+      "rinne_sharingan_texture": "",
       "can_evolve_to_rinnegan": true,
-      
+
       "susanoo_color": "gold"
     }
   }
@@ -169,14 +241,18 @@ A Sharingan lineage defines the complete progression: **Mangekyo → Eternal Man
       ],
       "allow_others": false,
       "description": "Shared among clan members",
-      
+
       "ms_texture": "shinobiaddon:textures/dynamic/ms/mangekyo_madara.png",
       "ms_abilities": ["limbo", "coercion"],
-      
+
       "ems_texture": "shinobiaddon:textures/dynamic/ems/ems_madara.png",
       "ems_abilities": ["limbo", "coercion", "susanoo"],
-      
+
+      "rinnegan_texture": "",
+      "rinne_tomoe_texture": "",
+      "rinne_sharingan_texture": "",
       "can_evolve_to_rinnegan": true,
+
       "susanoo_color": "blue"
     }
   }
@@ -194,14 +270,18 @@ A Sharingan lineage defines the complete progression: **Mangekyo → Eternal Man
       "player_uuid": "admin-uuid",
       "allow_others": true,
       "description": "Anyone can be assigned this pattern!",
-      
+
       "ms_texture": "shinobiaddon:textures/dynamic/ms/mangekyo_shisui.png",
-      "ms_abilities": ["kotoamatsukami"],
-      
+      "ms_abilities": ["kotoamatsukami", "tsukuyomi"],
+
       "ems_texture": "shinobiaddon:textures/dynamic/ems/ems_shisui.png",
-      "ems_abilities": ["kotoamatsukami", "shackling_stakes"],
-      
+      "ems_abilities": ["kotoamatsukami", "tsukuyomi", "susanoo"],
+
+      "rinnegan_texture": "",
+      "rinne_tomoe_texture": "",
+      "rinne_sharingan_texture": "",
       "can_evolve_to_rinnegan": false,
+
       "susanoo_color": "green"
     }
   }
@@ -212,22 +292,24 @@ A Sharingan lineage defines the complete progression: **Mangekyo → Eternal Man
 
 ## Custom Byakugan Lineages
 
-A Byakugan lineage defines: **Byakugan → Tenseigan → Tenseigan Chakra Mode**
+A Byakugan lineage defines: **Byakugan → Tenseigan → Tenseigan Chakra Mode (TCM)**
 
 ### Basic Byakugan Lineage
 
 ```json
 {
   "custom_byakugan": {
-    "my_tenseigan": {
-      "display_name": "My Celestial Eyes",
+    "my_byakugan": {
+      "display_name": "My Custom Byakugan",
       "player_name": "YourUsername",
       "player_uuid": "your-uuid-here",
       "allow_others": false,
-      "description": "My custom Tenseigan lineage",
-      
-      "tenseigan_texture": "shinobiaddon:textures/dynamic/tenseigan/custom/tenseigan_example.png",
-      "tcm_texture": "shinobiaddon:textures/dynamic/tenseigan/custom/tenseigan_example_tcm.png"
+
+      "byakugan_texture": "",
+      "tenseigan_texture": "shinobiaddon:textures/dynamic/tenseigan/tenseigan_activated.png",
+      "tcm_texture": "shinobiaddon:textures/dynamic/tenseigan/tcm_activated.png",
+      "tcm_armor_texture": "",
+      "tcm_particle_color": ""
     }
   }
 }
@@ -238,19 +320,18 @@ A Byakugan lineage defines: **Byakugan → Tenseigan → Tenseigan Chakra Mode**
 | Field | Required | Description |
 |-------|----------|-------------|
 | `display_name` | Yes | Name shown in tooltips |
-| `player_name` | No | Username for reference |
 | `player_uuid` | Yes* | Primary player UUID |
-| `player_uuids` | Yes* | List of allowed player UUIDs |
+| `player_uuids` | Yes* | List of allowed UUIDs |
 | `allow_others` | No | If `true`, anyone can use (default: `false`) |
-| `description` | No | Description text |
+| `byakugan_texture` | No | Custom Byakugan eye texture (leave `""` for default) |
 | `tenseigan_texture` | No | Custom Tenseigan eye texture |
-| `tcm_texture` | No | Custom Tenseigan Chakra Mode texture |
+| `tcm_texture` | No | Custom TCM eye texture |
+| `tcm_armor_texture` | No | Custom TCM robe/armor texture path |
+| `tcm_particle_color` | No | Hex color for TCM particles (e.g. `"FF6B6B"`) |
 
 ---
 
 ## Custom Ketsuryugan Lineages
-
-Ketsuryugan lineages define custom blood dragon eye patterns.
 
 ### Basic Ketsuryugan Lineage
 
@@ -258,51 +339,64 @@ Ketsuryugan lineages define custom blood dragon eye patterns.
 {
   "custom_ketsuryugan": {
     "my_ketsuryugan": {
-      "display_name": "My Blood Eyes",
-      "player_name": "YourUsername",
+      "display_name": "My Custom Ketsuryugan",
       "player_uuid": "your-uuid-here",
       "allow_others": false,
-      
-      "ketsuryugan_texture": null,
+
+      "ketsuryugan_texture": "",
       "abilities": ["exploding_human", "blood_dragon"]
     }
   }
 }
 ```
 
+### Ketsuryugan Lineage Fields
+
+| Field | Required | Description |
+|-------|----------|-------------|
+| `display_name` | Yes | Name shown in tooltips |
+| `player_uuid` | Yes* | Primary player UUID |
+| `player_uuids` | Yes* | List of allowed UUIDs |
+| `allow_others` | No | If `true`, anyone can use (default: `false`) |
+| `ketsuryugan_texture` | No | Custom eye texture (leave `""` for default) |
+| `abilities` | No | List of Ketsuryugan abilities |
+
 ---
 
 ## Available Abilities
 
-### Mangekyo/EMS Abilities
+### Mangekyo Sharingan Abilities
 
-| Ability ID | Description | Key     |
-|------------|-------------|---------|
-| `amaterasu` | Black flames that burn anything | R       |
-| `tsukuyomi` | Powerful genjutsu | G       |
-| `kamui` | Space-time manipulation | R/G     |
-| `limbo` | Shadow clones in limbo dimension | R       |
-| `kotoamatsukami` | Ultimate genjutsu mind control | R       |
-| `amenotejikara` | Instant teleportation swap | R       |
-| `hinokagutsuchi` | Flame control/shaping | G       |
-| `bishamonten` | Fugaku's unique ability | R       |
-| `raijin` | Lightning-based ability | R       |
-| `jikan_modoshi` | Time reversal | R       |
-| `yachihoko` | Weapon manifestation | G       |
-| `kuroyume` | Dark dream genjutsu | R       |
-| `mirage_crow` | Crow clone illusions | G       |
-| `coercion` | Fear-inducing genjutsu | G       |
-| `mirror_heaven_earth` | Genjutsu reflection | G       |
-| `shackling_stakes` | Binding technique | V       |
-| `izanagi` | Reality rewriting (costs eye) | Special |
-| `izanami` | Infinite loop genjutsu (costs eye) | Special |
-| `susanoo` | Giant chakra avatar | F       |
+| Ability ID | Description | Notable Users |
+|------------|-------------|---------------|
+| `amaterasu` | Inextinguishable black flames | Itachi, Sasuke |
+| `tsukuyomi` | Powerful genjutsu illusion | Itachi |
+| `kamui` | Space-time teleportation | Obito |
+| `limbo` | Shadow clones in Limbo dimension | Madara |
+| `kotoamatsukami` | Ultimate genjutsu mind control | Shisui |
+| `amenotejikara` | Instant position swap | Sasuke (Rinnegan) |
+| `hinokagutsuchi` | Amaterasu flame shape manipulation | Sasuke, Indra |
+| `bishamonten` | Protective barrier technique | Naka |
+| `raijin` | Lightning enhancement jutsu | Rai |
+| `jikan_modoshi` | Time reversal technique | Baru |
+| `yachihoko` | Sacred spear projection | Nanashi |
+| `kuroyume` | Dark dream genjutsu | Custom |
+| `mirage_crow` | Crow-based illusion technique | Custom |
+| `coercion` | Mental domination technique | Madara |
+| `mirror_heaven_earth` | Genjutsu reflection | Naori |
+| `shackling_stakes` | Binding technique | Fugaku |
+| `izanagi` | Reality-warping forbidden jutsu (costs one eye) | Forbidden |
+| `izanami` | Destiny loop forbidden jutsu (costs one eye) | Forbidden |
+| `susanoo` | Giant chakra avatar (**required for custom lineages to use Susanoo!**) | All MS users |
 
-### Susanoo Colors
+> **Important:** Built-in patterns (itachi, sasuke, etc.) always have Susanoo access. Custom lineages **must** include `"susanoo"` in their `ems_abilities` list or they won't be able to manifest Susanoo!
 
-Available colors for `susanoo_color`:
-- `red`, `blue`, `green`, `purple`, `orange`
-- `yellow`, `gold`, `black`, `white`, `pink`
+### Ketsuryugan Abilities
+
+| Ability ID | Description |
+|------------|-------------|
+| `exploding_human` | Turn targets into living bombs |
+| `blood_dragon` | Summon blood-based dragon constructs |
 
 ---
 
@@ -330,6 +424,10 @@ MyPack/
                 │   └── mangekyo_example.png
                 ├── ems/
                 │   └── ems_example.png
+                ├── rinnegan/
+                │   ├── rinnegan_example.png
+                │   ├── rinnetomoe_example.png
+                │   └── rinne_sharingan_example.png
                 └── tenseigan/
                     └── custom/
                         ├── tenseigan_example.png
@@ -348,6 +446,9 @@ MyPack/
             └── dojutsu/
                 ├── mangekyo_example.png
                 ├── ems_example.png
+                ├── rinnegan_example.png
+                ├── rinnetomoe_example.png
+                ├── rinne_sharingan_example.png
                 └── tenseigan_example.png
 ```
 
@@ -376,6 +477,9 @@ Download example resource packs from the GitHub:
 Uses `shinobiaddon:textures/dynamic/...` paths:
 - `shinobiaddon/textures/dynamic/ms/mangekyo_example.png`
 - `shinobiaddon/textures/dynamic/ems/ems_example.png`
+- `shinobiaddon/textures/dynamic/rinnegan/rinnegan_example.png`
+- `shinobiaddon/textures/dynamic/rinnegan/rinnetomoe_example.png`
+- `shinobiaddon/textures/dynamic/rinnegan/rinne_sharingan_example.png`
 - `shinobiaddon/textures/dynamic/tenseigan/custom/tenseigan_example.png`
 - `shinobiaddon/textures/dynamic/tenseigan/custom/tenseigan_example_tcm.png`
 
@@ -385,6 +489,8 @@ Uses `shinobiaddon:textures/dynamic/...` paths:
 Uses `mycustompack:textures/dojutsu/...` paths:
 - `mycustompack/textures/dojutsu/mangekyo_example.png`
 - `mycustompack/textures/dojutsu/ems_example.png`
+- `mycustompack/textures/dojutsu/rinnegan_example.png`
+- `mycustompack/textures/dojutsu/rinnetomoe_example.png`
 - `mycustompack/textures/dojutsu/tenseigan_example.png`
 
 ### Using Built-in Textures
@@ -407,6 +513,13 @@ You can also use the mod's built-in textures without a resource pack:
 - `shinobiaddon:textures/dynamic/ems/ems_madara.png`
 - `shinobiaddon:textures/dynamic/ems/ems_indra.png`
 
+**Rinnegan Textures:**
+- `shinobiaddon:textures/dynamic/rinnegan/rinnegan_activated.png`
+- `shinobiaddon:textures/dynamic/rinnegan/rinnetomoe_itachi.png`
+- `shinobiaddon:textures/dynamic/rinnegan/rinnetomoe_sasuke.png`
+- `shinobiaddon:textures/dynamic/rinnegan/rinnetomoe_madara.png`
+- `shinobiaddon:textures/dynamic/rinnegan/rinne_sharingan.png`
+
 **Tenseigan Textures:**
 - `shinobiaddon:textures/dynamic/tenseigan/tenseigan_activated.png`
 - `shinobiaddon:textures/dynamic/tenseigan/tcm_activated.png`
@@ -415,7 +528,7 @@ You can also use the mod's built-in textures without a resource pack:
 
 ## Complete Example Config
 
-Here's a full `custom_dojutsu.json` example:
+Here's a full `Custom_Dojutsu.json` example:
 
 ```json
 {
@@ -426,19 +539,25 @@ Here's a full `custom_dojutsu.json` example:
       "player_uuid": "12345678-1234-1234-1234-123456789abc",
       "allow_others": false,
       "description": "An example lineage - edit this!",
-      
+
+      "tomoe_1_texture": "",
+      "tomoe_2_texture": "",
+      "tomoe_3_texture": "",
+
       "ms_texture": "shinobiaddon:textures/dynamic/ms/mangekyo_example.png",
       "ms_abilities": ["amaterasu", "tsukuyomi"],
-      
+
       "ems_texture": "shinobiaddon:textures/dynamic/ems/ems_example.png",
       "ems_abilities": ["amaterasu", "tsukuyomi", "hinokagutsuchi", "susanoo"],
-      
-      "rinnegan_texture": null,
+
+      "rinnegan_texture": "shinobiaddon:textures/dynamic/rinnegan/rinnegan_activated.png",
+      "rinne_tomoe_texture": "shinobiaddon:textures/dynamic/rinnegan/rinnetomoe_itachi.png",
+      "rinne_sharingan_texture": "shinobiaddon:textures/dynamic/rinnegan/rinne_sharingan.png",
       "can_evolve_to_rinnegan": true,
-      
+
       "susanoo_color": "red"
     },
-    
+
     "clan_pattern": {
       "display_name": "Uchiha Clan Eyes",
       "player_uuids": [
@@ -446,47 +565,53 @@ Here's a full `custom_dojutsu.json` example:
         "member-2-uuid"
       ],
       "allow_others": false,
-      
+
       "ms_texture": "shinobiaddon:textures/dynamic/ms/mangekyo_madara.png",
       "ms_abilities": ["limbo", "coercion"],
-      
+
       "ems_texture": "shinobiaddon:textures/dynamic/ems/ems_madara.png",
       "ems_abilities": ["limbo", "coercion", "susanoo"],
-      
+
+      "rinnegan_texture": "",
+      "rinne_tomoe_texture": "",
+      "rinne_sharingan_texture": "",
       "can_evolve_to_rinnegan": true,
+
       "susanoo_color": "blue"
     }
   },
-  
+
   "custom_byakugan": {
     "example_byakugan": {
       "display_name": "Example Tenseigan",
       "player_name": "YourUsername",
       "player_uuid": "12345678-1234-1234-1234-123456789abc",
       "allow_others": false,
-      
+
+      "byakugan_texture": "",
       "tenseigan_texture": "shinobiaddon:textures/dynamic/tenseigan/custom/tenseigan_example.png",
       "tcm_texture": "shinobiaddon:textures/dynamic/tenseigan/custom/tenseigan_example_tcm.png"
     }
   },
-  
+
   "custom_ketsuryugan": {
     "example_ketsuryugan": {
       "display_name": "Example Ketsuryugan",
       "player_name": "YourUsername",
       "player_uuid": "12345678-1234-1234-1234-123456789abc",
       "allow_others": false,
-      
-      "ketsuryugan_texture": null,
+
+      "ketsuryugan_texture": "",
       "abilities": ["exploding_human", "blood_dragon"]
     }
   },
-  
+
   "custom_ability_names": {},
-  
+
   "_comment": "Custom Dojutsu Lineages - Define complete eye progressions here!",
-  "_sharingan_help": "Each sharingan entry defines MS -> EMS -> Rinnegan progression",
-  "_byakugan_help": "Each byakugan entry defines Byakugan -> Tenseigan -> TCM progression"
+  "_sharingan_help": "Each sharingan entry defines the full progression: Tomoe -> MS -> EMS -> Rinnegan / Rinne-Tomoe / Rinne Sharingan",
+  "_byakugan_help": "Each byakugan entry defines Byakugan -> Tenseigan -> TCM progression",
+  "_rinnegan_help": "rinnegan_texture = Pure Rinnegan (both eyes). rinne_tomoe_texture = Rinne-Tomoe (one Rinnegan + one EMS, unique per MS pattern). rinne_sharingan_texture = Rinne Sharingan (nine-tomoe forehead eye from Ten Tails/Chakra Fruit). All three are separate forms."
 }
 ```
 
@@ -536,11 +661,18 @@ Here's a full `custom_dojutsu.json` example:
 3. **Check folder structure:** Must be inside `assets/namespace/`
 4. **Check file format:** Must be PNG, 2048x512 pixels
 
+### Rinnegan Textures Not Working
+
+1. **Make sure you're using the right field:** `rinnegan_texture` is NOT the same as `rinne_tomoe_texture` or `rinne_sharingan_texture` — they are three separate forms!
+2. **Check evolution path:** Custom patterns can only evolve to pure Rinnegan, not Rinne-Tomoe (unless the pattern is in the supported list)
+3. **Rinne Sharingan** requires Ten Tails jinchuriki status or Chakra Fruit — it won't activate just from having EMS/Rinnegan
+
 ### Abilities Not Working
 
 1. **Check spelling:** Ability IDs are lowercase
 2. **Check array format:** Must be `["ability1", "ability2"]`
 3. **Check form:** MS abilities need MS form, EMS abilities need EMS form
+4. **Susanoo:** Custom lineages MUST include `"susanoo"` in `ems_abilities` to use Susanoo
 
 ### Reload Without Restart
 
@@ -588,6 +720,7 @@ If you have an old config with `ms_patterns`, `ems_patterns`, and `tenseigan_pat
 4. **Test with built-in textures first:** Then create custom ones
 5. **Balance abilities:** Don't give one lineage all the best abilities
 6. **Use `allow_others: true`** for server-wide patterns that admins can assign
+7. **Use empty strings `""` instead of `null`** for texture fields you want to leave as default — this keeps the field visible in the JSON for future editing
 
 ---
 
