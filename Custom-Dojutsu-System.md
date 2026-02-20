@@ -472,7 +472,7 @@ Config texture path: `"mycustompack:textures/dojutsu/ems_example.png"`
 Download example resource packs from the GitHub:
 
 ### Option 1: Mod Namespace Structure
-**[examplepack_option_1.rar](https://github.com/...)**
+**[examplepack_option_1.rar](https://github.com/1FatPancake/Dynamic-Dojutsu-Wiki/tree/main/examplepack_option_1)**
 
 Uses `shinobiaddon:textures/dynamic/...` paths:
 - `shinobiaddon/textures/dynamic/ms/mangekyo_example.png`
@@ -484,7 +484,7 @@ Uses `shinobiaddon:textures/dynamic/...` paths:
 - `shinobiaddon/textures/dynamic/tenseigan/custom/tenseigan_example_tcm.png`
 
 ### Option 2: Custom Namespace Structure
-**[examplepack_option_2.rar](https://github.com/...)**
+**[examplepack_option_2.rar](https://github.com/1FatPancake/Dynamic-Dojutsu-Wiki/tree/main/examplepack_option_2)**
 
 Uses `mycustompack:textures/dojutsu/...` paths:
 - `mycustompack/textures/dojutsu/mangekyo_example.png`
