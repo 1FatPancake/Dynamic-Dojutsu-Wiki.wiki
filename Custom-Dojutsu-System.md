@@ -5,19 +5,6 @@
 <hr>
 <h2>Table of Contents</h2>
 <ol>
-<li><a href="https://claude.ai/chat/a1321582-5366-4b93-9346-acef30b041fb#getting-started">Getting Started</a></li>
-<li><a href="https://claude.ai/chat/a1321582-5366-4b93-9346-acef30b041fb#finding-your-uuid">Finding Your UUID</a></li>
-<li><a href="https://claude.ai/chat/a1321582-5366-4b93-9346-acef30b041fb#custom-sharingan-lineages">Custom Sharingan Lineages</a></li>
-<li><a href="https://claude.ai/chat/a1321582-5366-4b93-9346-acef30b041fb#rinnegan-progression">Rinnegan Progression</a></li>
-<li><a href="https://claude.ai/chat/a1321582-5366-4b93-9346-acef30b041fb#custom-byakugan-lineages">Custom Byakugan Lineages</a></li>
-<li><a href="https://claude.ai/chat/a1321582-5366-4b93-9346-acef30b041fb#custom-ketsuryugan-lineages">Custom Ketsuryugan Lineages</a></li>
-<li><a href="https://claude.ai/chat/a1321582-5366-4b93-9346-acef30b041fb#available-abilities">Available Abilities</a></li>
-<li><a href="https://claude.ai/chat/a1321582-5366-4b93-9346-acef30b041fb#creating-textures">Creating Textures</a></li>
-<li><a href="https://claude.ai/chat/a1321582-5366-4b93-9346-acef30b041fb#example-resource-packs">Example Resource Packs</a></li>
-<li><a href="https://claude.ai/chat/a1321582-5366-4b93-9346-acef30b041fb#complete-example-config">Complete Example Config</a></li>
-<li><a href="https://claude.ai/chat/a1321582-5366-4b93-9346-acef30b041fb#admin-commands">Admin Commands</a></li>
-<li><a href="https://claude.ai/chat/a1321582-5366-4b93-9346-acef30b041fb#troubleshooting">Troubleshooting</a></li>
-</ol>
 <hr>
 <h2>Getting Started</h2>
 <p>All custom dojutsu are defined in a single JSON file located at:</p>
